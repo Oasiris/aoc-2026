@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    // Node runs .ts files directly; tsc is only used for type checking
+    "noEmit": true,
+
+    // Modern Node ESM
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "nodenext",
+    "types": ["node"],
+
+    // Match what Node's built-in type stripping supports
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+
+    // Type safety
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"]
+}
