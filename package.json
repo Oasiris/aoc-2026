@@ -1,0 +1,16 @@
+{
+  "name": "aoc-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ts",
+    "typecheck:watch": "tsc -p ts --watch",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+// Project-level Zed settings. See https://zed.dev/docs/configuring-zed
+{
+  "format_on_save": "on",
+  "languages": {
+    "TypeScript": { "formatter": "prettier" },
+    "TSX": { "formatter": "prettier" },
+    "JavaScript": { "formatter": "prettier" },
+    "JSON": { "formatter": "prettier" },
+    "JSONC": { "formatter": "prettier" },
+    "Markdown": { "formatter": "prettier" }
+  }
+}
