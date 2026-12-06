@@ -2,7 +2,7 @@ import { fileURLToPath } from 'url'
 import { open } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const DEFAULT_INPUT_FILENAME = 'ts/day2-1/puzzleInput.txt'
+const DEFAULT_INPUT_FILENAME = 'ts/day2-2/puzzleInput.txt'
 
 async function main() {
   const args = process.argv.slice(2)
@@ -34,7 +34,8 @@ async function main() {
   console.log({ input, defaultPathLength, longestPath, longestPathLength })
 }
 
-/** We're going to use the ambiguously evil type Record<string, number> for
+/**
+ * We're going to use the ambiguously evil type Record<string, number> for
  * a const and this is OK because the program is so cheap and low in complexity.
  * Importantly, this map is exhaustive on all valid input keys.
  */

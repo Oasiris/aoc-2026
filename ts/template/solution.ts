@@ -1,16 +1,18 @@
 import { fileURLToPath } from 'url'
 import { open } from 'node:fs/promises'
 
-const DEFAULT_INPUT_FILENAME = 'ts/dayX-1/puzzleInput.txt'
+const DEFAULT_INPUT_FILENAME = 'ts/dayX-1/inputPuzzle.txt'
 
 async function main() {
   const args = process.argv.slice(2)
   console.log(args)
 
   const inputFilename = args[0] ?? DEFAULT_INPUT_FILENAME
-  console.log(inputFilename)
+  if (args[0]) {
+    console.log(`Reading from ${inputFilename}...`)
+  }
 
-  /** Open the file and read the lines. */
+  /** Open the file & read lines */
   const file = await open(inputFilename)
   try {
     for await (const line of file.readLines()) {
