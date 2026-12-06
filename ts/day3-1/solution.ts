@@ -1,6 +1,5 @@
 import { fileURLToPath } from 'url'
 import { open } from 'node:fs/promises'
-import assert from 'node:assert/strict'
 
 const DEFAULT_INPUT_FILENAME = 'ts/day3-1/inputPuzzle.txt'
 
@@ -93,10 +92,11 @@ function computeNaive2(forest: number[][]): number {
    * We'll use it as proof of our due diligence when we invoice the Elves later!
    */
   type TopEdge = [x: number, y1: number, y2: number]
-  const seenTopEdges = new Set<TopEdge>()
+  /** JSON-stringified TopEdge. */
+  const seenTopEdges = new Set<string>()
   const candidateTopEdges: TopEdge[] = []
 
-  // Our coordinate system will be [y, x] where top-left is [0, 0], top-right is [0, n].
+  // Our coordinate system will be [x, y] where top-left is [0, 0], top-right is [0, n].
   for (let i = 0; i < forest.length; i++) {
     const topRow = forest[i]
     for (let j1 = 0; j1 < topRow.length; j1++) {
@@ -117,11 +117,11 @@ function computeNaive2(forest: number[][]): number {
       continue
     }
     if (forest[x + edgeSize - 1][y1] && forest[x + edgeSize - 1][y2]) {
-      seenTopEdges.add([x, y1, y2])
+      seenTopEdges.add(JSON.stringify([x, y1, y2]))
     }
   }
 
-  console.log({ numTopEdges: seenTopEdges.size, seenTopEdges })
+  // console.log({ numTopEdges: seenTopEdges.size, seenTopEdges })
   return seenTopEdges.size
 }
 
