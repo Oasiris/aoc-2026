@@ -3,6 +3,10 @@ import { open } from 'node:fs/promises'
 
 const DEFAULT_INPUT_FILENAME = 'ts/dayX-1/inputPuzzle.txt'
 
+export function computeAnswer(): void {
+  throw new Error('unimplemented')
+}
+
 async function main() {
   const args = process.argv.slice(2)
   console.log(args)
@@ -24,10 +28,6 @@ async function main() {
 
   const answer = computeAnswer()
   console.log({ answer })
-}
-
-function computeAnswer(): void {
-  throw new Error('unimplemented')
 }
 
 // Equivalent to if __name__ == '__main__':

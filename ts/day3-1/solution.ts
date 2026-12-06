@@ -43,6 +43,11 @@ function parseInput(lines: string[]): number[][] {
   const output = []
   for (let i = 0; i < lines.length; i++) {
     const rowString = lines[i]
+    // Handle trailing whitespace
+    if (i === lines.length - 1 && rowString === '') {
+      break
+    }
+
     const row = []
     for (let j = 0; j < rowString.length; j++) {
       row.push(rowString[j] === '#' ? 1 : 0)
