@@ -1,9 +1,5 @@
 import { fileURLToPath } from 'url'
-import { open, type FileHandle } from 'node:fs/promises'
-
-/*
-IO
-*/
+import { open } from 'node:fs/promises'
 
 const DEFAULT_INPUT_FILENAME = 'ts/day1-2/in/my-input.txt'
 
@@ -52,6 +48,5 @@ function sortInAscendingCountOrder(numCounts: {
 
 // Equivalent to if __name__ == '__main__':
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.log('Hello world')
   main()
 }
