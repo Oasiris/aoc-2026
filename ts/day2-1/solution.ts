@@ -32,9 +32,10 @@ async function main() {
   console.log({ input, answer })
 }
 
-/** We're going to be ambiguously evil type-wise by declaring Record<string, number>
- * and this is OK because the code is still readable. This map is exhaustive on possible
- * real input keys.
+/**
+ * We're going to use the ambiguously evil type Record<string, number> for
+ * a const and this is OK because the program is so cheap and low in complexity.
+ * Importantly, this map is exhaustive on all valid input keys.
  */
 const LETTER_TO_POSITION_IDX: Record<string, number> = {
   r: 0,
